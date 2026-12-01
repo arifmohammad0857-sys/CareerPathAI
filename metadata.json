@@ -1,0 +1,6 @@
+{
+  "name": "CareerPath AI",
+  "description": "Discover Your Strengths. Explore Your Future. AI-powered career guidance platform with explainable career matching, skill gap analysis, personalized learning roadmaps, and Gemini career counselling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

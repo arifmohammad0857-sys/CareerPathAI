@@ -1,0 +1,372 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Core user account workspace state without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "onboardingComplete": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "onboardingComplete", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Isolated private user profile with education, skills, interests, career goals, and PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "ageRange": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "educationLevel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "degree": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "specialization": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "academicPerformance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "technicalSkills": {
+          "type": "array",
+          "description": "Bounded list of up to 30 technical skills."
+        },
+        "softSkills": {
+          "type": "array",
+          "description": "Bounded list of up to 20 soft skills."
+        },
+        "interests": {
+          "type": "array",
+          "description": "Bounded list of up to 20 career interests."
+        },
+        "hobbies": {
+          "type": "array",
+          "description": "Bounded list of up to 20 hobbies."
+        },
+        "careerGoals": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 800
+        },
+        "preferredWorkEnvironment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "consentAccepted": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "email",
+        "ageRange",
+        "educationLevel",
+        "degree",
+        "specialization",
+        "academicPerformance",
+        "technicalSkills",
+        "softSkills",
+        "interests",
+        "hobbies",
+        "careerGoals",
+        "preferredWorkEnvironment",
+        "consentAccepted",
+        "updatedAt"
+      ]
+    },
+    "AssessmentRecord": {
+      "title": "AssessmentRecord",
+      "description": "Completed interactive psychometric and aptitude assessment record with 9 dimension scores.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assessmentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "answers": {
+          "type": "object"
+        },
+        "dimensionScores": {
+          "type": "object"
+        },
+        "topCareerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "topScore": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "assessmentId",
+        "answers",
+        "dimensionScores",
+        "topCareerId",
+        "topScore",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoadmapProgress": {
+      "title": "RoadmapProgress",
+      "description": "Persistent learning roadmap milestone completion for a career path.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "careerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "careerTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "completedMilestones": {
+          "type": "array",
+          "description": "Bounded list of up to 20 completed milestone IDs."
+        },
+        "totalMilestones": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "careerId", "careerTitle", "completedMilestones", "totalMilestones", "updatedAt"]
+    },
+    "CourseProgress": {
+      "title": "CourseProgress",
+      "description": "User tracking status and progress percentage for recommended courses.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["saved", "in_progress", "completed"],
+          "maxLength": 20
+        },
+        "progressPercent": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "courseId", "status", "progressPercent", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Persistent Gemini AI Career Counsellor conversation message.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"],
+          "maxLength": 16
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "role", "content", "createdAt"]
+    },
+    "AcademicTermRecord": {
+      "title": "AcademicTermRecord",
+      "description": "Academic performance marksheet record per semester or academic year across any education level or grading scheme.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "termId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "educationLevel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "courseName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "termLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "termOrder": {
+          "type": "integer"
+        },
+        "gradingSystem": {
+          "type": "string",
+          "enum": ["marks", "percentage", "cgpa10", "gpa4", "letter"],
+          "maxLength": 20
+        },
+        "subjects": {
+          "type": "array",
+          "description": "Bounded list of up to 25 subject marks entries."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "termId",
+        "educationLevel",
+        "courseName",
+        "termLabel",
+        "termOrder",
+        "gradingSystem",
+        "subjects",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User workspace summary document owned by userId."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Isolated private profile document (profile) containing PII, education, skills, and goals."
+    },
+    "/users/{userId}/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/AssessmentRecord" },
+      "description": "User career assessment submissions and computed dimension scores."
+    },
+    "/users/{userId}/roadmaps/{careerId}": {
+      "schema": { "$ref": "#/entities/RoadmapProgress" },
+      "description": "Persistent career learning roadmap progress."
+    },
+    "/users/{userId}/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/CourseProgress" },
+      "description": "Saved and completed course progress records."
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "AI Career Counsellor conversation history."
+    },
+    "/users/{userId}/academics/{termId}": {
+      "schema": { "$ref": "#/entities/AcademicTermRecord" },
+      "description": "User semester or academic year marksheets for the Universal Academic Performance Analyzer."
+    }
+  }
+}
